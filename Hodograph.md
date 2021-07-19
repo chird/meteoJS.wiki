@@ -82,26 +82,32 @@ const hodograph = new Hodograph({
     // If undefined, the value of 'windspeedMax' will be used.
     max: undefined // In m/s. Circles will be plotted, up to this windspeed.
   },
-  windspeedMax: 41.67,
-  origin: [0.5, 0.5],
-  hoverLabels: {
-    maxDistance: 20,
+  // 41.67 m/s are 150 km/h.
+  // There are [https://chird.github.io/meteoJS/doc/module-meteoJS_calc.html#.windspeedKMHToMS|helper functions],
+  // to easy calculate these values, like windspeedKNToMS(150)
+  windspeedMax: 41.67, // maximum visible windspeed to show in the hodograph in m/s
+    // If the origin is in the middle, the x- and y-axes will have at least this windspeed length.
+    // If the origin is displaced, the longer part of the axes will have at least this length.
+  origin: undefined, // The origin can be displaced with a 2-element array. The values have to be between -1 and 1.
+    // The origin is displaced by the elemnts in left-right resp. downward-upward direction.
+  hoverLabels: { // options for the labels shown on mouse hover
+    maxDistance: 20, // maximum distance between mouse and date point to show the hover labels
     hodograph: {
-      pressure: {
-        visible: true,
-        decimalPlaces: 0,
-        prefix: ' hPa'
+      pressure: { // optionsn for the pressure value
+        visible: true, // visibility of the pressure value
+        decimalPlaces: 0, // decimal places of the pressure value
+        prefix: ' hPa' // prefix of the pressure value
       },
-      windspeed: {
-        visible: true,
-        unit: 'km/h',
-        decimalPlaces: 0,
-        prefix: ' kn'
+      windspeed: { // optionsn for the windspeed value
+        visible: true, // visibility of the windspeed value
+        unit: 'km/h', // unit of the windspeed value. 'm/s', 'km/h' and 'kn' are possible values.
+        decimalPlaces: 0, // decimal places of the windspeed value
+        prefix: ' kn' // prefix of the windspeed value
       },
-      winddir: {
-        visible: true,
-        decimalPlaces: 0,
-        prefix: '°'
+      winddir: { // optionsn for the winddir value
+        visible: true, // visibility of the winddir value
+        decimalPlaces: 0, // decimal places of the winddir value
+        prefix: '°' // prefix of the winddir value
       },
       fill: {},
       horizontalMargin: 10,

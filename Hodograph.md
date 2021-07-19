@@ -27,10 +27,12 @@ There are several possibilities to style the hodograph. The following code shows
 ```
 const hodograph = new Hodograph({
   …,
-  grid: {
-    axes: {
-      visible: true,
-      style: {
+  grid: { // options for the grid like the axes and the circels and its labels
+    axes: { // options for the x- and y-axes
+      visible: true, // visibility of the axes
+      style: { // style of the two lines
+        // By default, its a black line with width 1
+        // All possibilities for a SVG line can be configured
         color: 'black',
         width: 1,
         opacity: undefined,
@@ -40,10 +42,15 @@ const hodograph = new Hodograph({
         dashoffset: undefined,
       }
     },
-    circles: {
-      interval: 13.89,
-      visible: true,
-      style: {
+    circles: { // options for the windspeed-circles
+      // 13.89 m/s are 50 km/h.
+      // There are [https://chird.github.io/meteoJS/doc/module-meteoJS_calc.html#.windspeedKMHToMS|helper functions],
+      // to easy calculate these values, like windspeedKMHToMS(50)
+      interval: 13.89, // windspeed-interval between circles in m/s
+      visible: true, // visibility of the circles
+      style: { // style of the circles
+        // By default, its a black line with width 1
+        // All possibilities for a SVG line can be configured
         color: 'black',
         width: 1,
         opacity: undefined,
@@ -53,17 +60,27 @@ const hodograph = new Hodograph({
         dashoffset: undefined,
       }
     },
-    labels: {
-      angle: 45,
-      unit: 'km/h',
-      prefix: '',
-      decimalPlaces: 0,
-      backdrop: {
-        visible: true,
-        color: 'white'
+    labels: { // options for the labels of the circles
+      // if the angel is 90 or 270 (horizontal), the labels are plotted below the axes
+      angle: 225, // angle from the origin, to plot the labels. 0 is for northward direction.
+      unit: 'km/h', // unit of the values in the label. As values 'm/s', 'kn' and 'km/h' are possible
+      prefix: '', // label prefix of the values.
+      decimalPlaces: 0, // decimal places of the values in the labels
+      backdrop: { // backdrop of the labels
+        visible: true, // visibility of the backdrops
+        color: 'white' // color of the backdrop
       },
+      visible: true, // visibility of the labels
+      font: { // font style for the labels
+        size: 10, // font size of the labels
+        color: 'black', // font color of the labels
+        // change this to 'start' or 'end', if you plot the labels vertically and
+        // want to show the labels left or right of the y-axis
+        anchor: undefined // sets the 'text-anchor' attribute
+      }
     },
-    max: undefined
+    // If undefined, the value of 'windspeedMax' will be used.
+    max: undefined // In m/s. Circles will be plotted, up to this windspeed.
   },
   windspeedMax: 41.67,
   origin: [0.5, 0.5],
@@ -131,7 +148,7 @@ hodograph.on('prebuild:background', ({ node }) => {
     .move(1,1)
     .fill({ color: 'white' })
     .stroke({ color: 'black', width: 1 });
-  });
+});
 ```
 
 This code will be re-executed, if the hodograph is resized.

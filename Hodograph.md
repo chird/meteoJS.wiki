@@ -100,7 +100,7 @@ const hodograph = new Hodograph({
       },
       windspeed: { // optionsn for the windspeed value
         visible: true, // visibility of the windspeed value
-        unit: 'km/h', // unit of the windspeed value. 'm/s', 'km/h' and 'kn' are possible values.
+        unit: 'kn', // unit of the windspeed value. 'm/s', 'km/h' and 'kn' are possible values.
         decimalPlaces: 0, // decimal places of the windspeed value
         prefix: ' kn' // prefix of the windspeed value
       },

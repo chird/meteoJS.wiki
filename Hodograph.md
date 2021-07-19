@@ -100,3 +100,21 @@ const hodograph = new Hodograph({
   }
 });
 ```
+
+### Update options
+
+With the ```update``` method, parts of the style can be updated. The following code changes the hover labels. After that, the shown text at mouse over will display the windspeed in m/s with the prefix ```' m/s'```.
+
+```
+hodograph.update({
+  hoverLabels: {
+    hodograph: {
+      windspeed: {
+        unit: 'm/s',
+        decimalPlaces: 1,
+        prefix: ' m/s'
+      }
+    }
+  }
+});
+```

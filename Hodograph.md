@@ -93,36 +93,47 @@ const hodograph = new Hodograph({
   hoverLabels: { // options for the labels shown on mouse hover
     maxDistance: 20, // maximum distance between mouse and date point to show the hover labels
     hodograph: {
-      pressure: { // optionsn for the pressure value
+      pressure: { // options for the pressure value
         visible: true, // visibility of the pressure value
         decimalPlaces: 0, // decimal places of the pressure value
         prefix: ' hPa' // prefix of the pressure value
       },
-      windspeed: { // optionsn for the windspeed value
+      windspeed: { // options for the windspeed value
         visible: true, // visibility of the windspeed value
         unit: 'kn', // unit of the windspeed value. 'm/s', 'km/h' and 'kn' are possible values.
         decimalPlaces: 0, // decimal places of the windspeed value
         prefix: ' kn' // prefix of the windspeed value
       },
-      winddir: { // optionsn for the winddir value
+      winddir: { // options for the winddir value
         visible: true, // visibility of the winddir value
         decimalPlaces: 0, // decimal places of the winddir value
         prefix: '°' // prefix of the winddir value
       },
-      fill: {},
-      horizontalMargin: 10,
-      verticalMargin: 0,
-      radius: undefined,
-      radiusPlus: 2,
-      font: {
-        size: 12,
-        color: 'black',
-        anchor: 
+      fill: { // option for the backdrop of the hover labels
+        color: 'white', // color of the backdrop
+        opacity: 0.7 // opacity of the backdrop
+      },
+      horizontalMargin: 10, // horizontal distance in pixel between hover labels and mouse pointer
+      verticalMargin: 0, // vertical distance in pixel between hover labels and mouse pointer
+      radius: undefined, // Fix radius for the circle to highlight the data point.
+      radiusPlus: 2, // radius for the circle to highlight the data point.
+        // The radius of the circle will be this value plus the line width of the data line.
+        // will be ignored, if 'radius' is set
+      font: { // font style for the hover labels
+        size: 12, // font size of the hover labels
+        color: 'black', // font color of the hover labels
+        // the hover label switch the position relative to the mouse pointer, if it will be cropped by the border
+        anchor: 'end', // sets the 'text-anchor' attribute
+        'alignment-baseline': 'bottom' // sets the 'alignment-baseline' attribute
       }
-    }
+    },
+    getHoverSounding: soundings => soundings.shift() // defines the sounding, for which the hover labels are shown
+      // by default, the first sounding will be selected.
   }
 });
 ```
+
+Everything is documented in the [API documentation](https://chird.github.io/meteoJS/doc/module-meteoJS_thermodynamicDiagram_hodograph.html#~options).
 
 ### Update options
 

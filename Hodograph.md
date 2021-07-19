@@ -118,3 +118,20 @@ hodograph.update({
   }
 });
 ```
+
+### Background
+
+The hodograph is displayed without border and background by default. This can be added simply:
+
+```
+hodograph.on('prebuild:background', ({ node }) => {
+  // Rectangle with black border and white background
+  node
+    .rect(hodograph.width-2, hodograph.height-2)
+    .move(1,1)
+    .fill({ color: 'white' })
+    .stroke({ color: 'black', width: 1 });
+  });
+```
+
+This code will be re-executed, if the hodograph is resized.

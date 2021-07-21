@@ -135,24 +135,6 @@ const hodograph = new Hodograph({
 
 Everything is documented in the [API documentation](https://chird.github.io/meteoJS/doc/module-meteoJS_thermodynamicDiagram_hodograph.html#~options).
 
-### Update options
-
-With the ```update``` method, parts of the style can be updated. The following code changes the hover labels. After that, the shown text at mouse over will display the windspeed in m/s with the prefix ```' m/s'```.
-
-```
-hodograph.update({
-  hoverLabels: {
-    hodograph: {
-      windspeed: {
-        unit: 'm/s',
-        decimalPlaces: 1,
-        prefix: ' m/s'
-      }
-    }
-  }
-});
-```
-
 ### Background
 
 The hodograph is displayed without border and background by default. This can be added simply:
@@ -219,7 +201,7 @@ const diagramSounding = new DiagramSounding(sounding, {
 
 ### Update options
 
-The style options can be updated. The following code changes the color of the line to red.
+The style options can be updated. With the ```update``` method, parts of the style can be updated. The following code changes the color of the line to red.
 
 ```
 diagramSounding.update({

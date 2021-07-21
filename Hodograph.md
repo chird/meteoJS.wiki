@@ -169,3 +169,47 @@ hodograph.on('prebuild:background', ({ node }) => {
 ```
 
 This code will be re-executed, if the hodograph is resized.
+
+## Sounding options
+
+The style in the hodograph of each sounding line can be defined. The following code shows all of them with the defaults.
+
+```
+new DiagramSounding(sounding, {
+  …,
+  hodograph: { // options for the appearance of the line in the hodograph
+    visible: true, // visibility of the line in the hodograph
+    minPressure: undefined, // if not undefined, only wind values on a pressure level below this pressure value will be plotted. Unit: hPa.
+    maxPressure: undefined, // if not undefined, only wind values on a pressure level above this pressure value will be plotted. Unit: hPa.
+    style: { // style of the line
+      // By default, its a green line with width 2
+      // All possibilities for a SVG line can be configured
+      color: 'green',
+      width: 2,
+      opacity: undefined,
+      linecap: undefined,
+      linejoin: undefined,
+      dasharray: undefined,
+      dashoffset: undefined,
+    },
+    segments: [ // parts of the sounding line, so called segments, can be styled different
+    // per default, no segment will be configured. Afterwards the possible configuration possibilities:
+    /* {
+      minPressure: undefined, // if not undefined, only wind values on a pressure level below this pressure value will belong to the segment. Unit: hPa.
+      maxPressure: undefined, // if not undefined, only wind values on a pressure level above this pressure value will belong to the segment. Unit: hPa.
+      style: { // style of the segment line
+        // By default, its a black line with width 1
+        // All possibilities for a SVG line can be configured
+        color: 'black',
+        width: 1,
+        opacity: undefined,
+        linecap: undefined,
+        linejoin: undefined,
+        dasharray: undefined,
+        dashoffset: undefined,
+      }
+    } */
+    ]
+  }
+});
+```

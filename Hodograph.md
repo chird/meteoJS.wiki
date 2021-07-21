@@ -175,7 +175,10 @@ This code will be re-executed, if the hodograph is resized.
 The style in the hodograph of each sounding line can be defined. The following code shows all of them with the defaults.
 
 ```
-new DiagramSounding(sounding, {
+import DiagramSounding from 'meteojs/thermodynamicDiagram/DiagramSounding';
+
+// sounding is a object of the module:meteoJS/sounding.Sounding class
+const diagramSounding = new DiagramSounding(sounding, {
   …,
   hodograph: { // options for the appearance of the line in the hodograph
     visible: true, // visibility of the line in the hodograph
@@ -210,6 +213,20 @@ new DiagramSounding(sounding, {
       }
     } */
     ]
+  }
+});
+```
+
+### Update options
+
+The style options can be updated. The following code changes the color of the line to red.
+
+```
+diagramSounding.update({
+  hodograph: { 
+    style: {
+      color: 'red'
+    }
   }
 });
 ```

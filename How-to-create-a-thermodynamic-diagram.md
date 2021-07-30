@@ -10,7 +10,7 @@ const diagram = new ThermodynamicDiagramPluggable({
 })
 ```
 
-With the method `appendPlotArea`, you append different `PlotArea`'s like a thermodynamic diagram, a [[Hodograph|hodograph]] or a wind speed profile.
+With the method `appendPlotArea`, you append different `PlotArea`'s like a thermodynamic diagram, a [[hodograph|Hodograph]] or a [[wind speed profile|Windspeed profile]].
 
 But you can also manipulate the SVG by yourself. With the property `svgNode` you get a [SVG.js](https://svgjs.dev/docs/3.0/) object.
 

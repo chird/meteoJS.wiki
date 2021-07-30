@@ -7,7 +7,7 @@ See [[How to create a thermodynamic diagram]], how to place and size the windspe
 Mainly, this will we the following code:
 
 ```
-import Hodograph from 'meteojs/thermodynamicDiagram/Hodograph';
+import WindspeedProfile from 'meteojs/thermodynamicDiagram/WindspeedProfile';
 
 const windspeedProfile = new WindspeedProfile({
   x: …,

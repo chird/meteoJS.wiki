@@ -115,7 +115,7 @@ The windspeed profile is displayed without border and background by default. Thi
 windspeedProfile.on('prebuild:background', ({ node }) => {
   // Rectangle with black border and white background
   node
-    .rect(hodograph.width, hodograph.height)
+    .rect(windspeedProfile.width, windspeedProfile.height)
     .fill({ color: 'white' })
     .stroke({ color: 'black', width: 1 });
 });
